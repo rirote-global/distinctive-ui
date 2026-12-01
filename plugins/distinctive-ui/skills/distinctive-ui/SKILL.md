@@ -10,7 +10,7 @@ description: >
   "make it look less generic / more distinctive / not like a template"; asks for art directions or
   design options; wants a clickable prototype; or pastes a design brief — even if they don't name
   this skill. Not for a quick code review of existing UI (use apple-design or ui-ux-pro-max
-  directly), logos, banners, slides or video.
+  directly), logos, banners, slides or video, or a cartoon "scroll story" for a reel (use scroll-story).
 ---
 
 # Distinctive UI
@@ -55,7 +55,13 @@ who keeps `ui-ux-pro-max` in `~/.claude/skills/` should never get a second copy.
      UX rules); `apple-design` is a review layer only (accessibility, hierarchy, clarity, craft).
    - **iOS / macOS / React Native / Flutter / Tauri window chrome** → `apple-design` leads;
      `ui-ux-pro-max` for visual exploration.
-7. **Scroll-driven marketing pages go to scroll-craft.** If the request is a landing page, marketing
+7. **A scroll story goes to the `scroll-story` skill** (bundled with this plugin; it may be listed as
+   `distinctive-ui:scroll-story`). That is a request for one illustrated object that travels down the
+   page through start → choice → pack → use → order, usually to screen-record as a reel. Load it and
+   follow it instead of this workflow; it has its own intake, styles, verification and handover. Check
+   this before the scroll-craft rule below.
+
+   **Scroll-driven marketing pages go to scroll-craft.** If the request is a landing page, marketing
    site, homepage or "scroll experience" (not a product screen people work in), check whether
    `scroll-craft` is available (the script reports it). Load it by the name the session lists:
    `nateherk-design:scroll-craft` when installed as its plugin, `scroll-craft` as a personal skill.

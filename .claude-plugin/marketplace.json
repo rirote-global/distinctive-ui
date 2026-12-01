@@ -9,7 +9,7 @@
     {
       "name": "distinctive-ui",
       "source": "./plugins/distinctive-ui",
-      "description": "Intake → brief → three art directions → build → real-browser review → honest handover. Routes to ui-ux-pro-max and apple-design.",
+      "description": "Intake → brief → three art directions → build → real-browser review → honest handover. Routes to ui-ux-pro-max and apple-design. Also builds scroll-story sites (your product travels down the page as you scroll) to screen-record as reels.",
       "category": "design"
     },
     {

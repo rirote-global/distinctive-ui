@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scroll story · the three styles</title>
+<!--
+  scroll-story style samples. The same moment (the hero beside its pack) drawn three ways, so a user
+  can pick a style in Round 2. Made-up brand "Bean & Co.". Treatment rules: references/styles.md.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Fraunces:opsz,wght@9..144,700&family=Oswald:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EFE9E1;color:#24160E;font:400 15px/1.5 'Nunito',system-ui,sans-serif;padding:28px 16px 40px}
+header{max-width:1180px;margin:0 auto 22px}
+h1{font:700 clamp(26px,3.4vw,38px)/1.1 'Fredoka',system-ui,sans-serif}
+header p{color:#6A4E3C;margin-top:6px;max-width:640px}
+.grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.grid{grid-template-columns:1fr;max-width:520px}}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 6px 24px rgba(36,22,14,.1);display:flex;flex-direction:column}
+.scene{position:relative;aspect-ratio:6/5}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .hl{position:absolute;left:0;right:0;top:7%;text-align:center;line-height:1}
+.info{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+.info h2{font:700 20px 'Fredoka',system-ui,sans-serif}
+.info h2 span{font:700 12px 'Nunito',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B5562A;margin-left:6px}
+.info p{color:#4A3426}
+.meta{font-size:13px;color:#6A4E3C}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw i{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.12);display:block}
+
+/* style 1 · flat cartoon */
+.flat .hl{font:700 clamp(26px,3.2vw,36px) 'Fredoka',sans-serif;color:#24160E}
+.flat .hl em{font-style:normal;color:#fff;-webkit-text-stroke:0}
+.flat .hero{animation:hop 1.4s cubic-bezier(.3,1.6,.5,1) infinite;transform-origin:250px 420px}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}45%{transform:translateY(-26px) scale(.96,1.04)}}
+/* style 2 · paper cut-out */
+.paper .hl{font:700 clamp(25px,3vw,34px) 'Fraunces',Georgia,serif;color:#3B2A1E}
+.paper .hl em{font-style:italic;color:#B5562A}
+.paper .hero{animation:paperWobble 1.6s steps(4) infinite;transform-origin:250px 420px}
+@keyframes paperWobble{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+/* style 3 · night glow */
+.night .hl{font:600 clamp(26px,3.2vw,36px) 'Oswald',Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#F4E6D6}
+.night .hl em{font-style:normal;color:#FF8A3D}
+.night .glow{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.night .ember{animation:rise 3.2s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-160px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero,.glow,.ember{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Pick a style for your scroll story</h1>
+  <p>Same story, same moment (the hero next to its pack), drawn three ways. Your story keeps your own object, pack and colours. Only the drawing, light and motion change.</p>
+</header>
+
+<main class="grid">
+  <!-- ============ 1 · FLAT CARTOON ============ -->
+  <article class="card flat">
+    <div class="scene">
+      <svg viewBox="0 0 600 500" aria-hidden="true">
+        <defs><pattern id="sun" width="600" height="500" patternUnits="userSpaceOnUse"></pattern></defs>
+        <rect width="600" height="500" fill="#F7A957"/>
+        <g fill="#F19A45">
+          <path d="M300,330 L-200,-200 L80,-200Z"/><path d="M300,330 L200,-200 L420,-200Z"/><path d="M300,330 L540,-200 L800,-120Z"/>
+          <path d="M300,330 L800,200 L800,420Z"/><path d="M300,330 L-200,240 L-200,460Z"/><path d="M300,330 L120,700 L360,700Z"/>
+        </g>
+        <rect x="-10" y="420" width="620" height="90" fill="#B9784A" stroke="#24160E" stroke-width="5"/>
+        <!-- bag -->
+        <g transform="translate(400 330)">
+          <path d="M-80,-80 L-72,-118 H72 L80,-80Z" fill="#C99A5E" stroke="#24160E" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="-90" y="-104" width="180" height="12" rx="6" fill="#E8742C" stroke="#24160E" stroke-width="3"/>
+          <path d="M-80,-80 H80 L88,80 C88,92 80,92 70,92 H-70 C-80,92 -88,92 -88,80Z" fill="#D9B07A" stroke="#24160E" stroke-width="5" stroke-linejoin="round"/>
+          <rect x="-50" y="-50" width="100" height="90" rx="10" fill="#FFF6EA" stroke="#24160E" stroke-width="3"/>
+          <circle cy="-26" r="16" fill="#E8742C"/><ellipse cy="-26" rx="6" ry="9" fill="#4B2E1E"/>
+          <text y="12" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="#24160E">BEAN &amp; CO.</text>
+        </g>
+        <!-- hero -->
+        <g class="hero">
+          <g transform="translate(250 340)">
+            <ellipse cx="-18" cy="76" rx="14" ry="7" fill="#24160E"/><ellipse cx="18" cy="76" rx="14" ry="7" fill="#24160E"/>
+            <path d="M52,6 q22,-8 28,-30" stroke="#24160E" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="80" cy="-26" r="8" fill="#24160E"/>
+            <path d="M-52,8 q-20,6 -26,26" stroke="#24160E" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="-78" cy="36" r="8" fill="#24160E"/>
+            <ellipse rx="56" ry="72" fill="#8A5530" stroke="#24160E" stroke-width="5"/>
+            <path d="M0,-70 C-11,-52 9,-42 0,-27" stroke="#24160E" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-18" cy="-6" rx="11" ry="13" fill="#fff"/><ellipse cx="18" cy="-6" rx="11" ry="13" fill="#fff"/>
+            <circle cx="-16" cy="-4" r="6" fill="#24160E"/><circle cx="20" cy="-4" r="6" fill="#24160E"/>
+            <ellipse cx="-34" cy="16" rx="8" ry="5" fill="#E8742C"/><ellipse cx="34" cy="16" rx="8" ry="5" fill="#E8742C"/>
+            <path d="M-12,16 Q0,30 12,16Z" fill="#D7263D" stroke="#24160E" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+      <div class="hl">Bagged.<br><em>Sealed.</em></div>
+    </div>
+    <div class="info">
+      <h2>Flat cartoon <span>recommended default</span></h2>
+      <p>Bright, friendly and fast. Reads instantly on a phone with the sound off.</p>
+      <div class="sw"><i style="background:#F7A957"></i><i style="background:#8A5530"></i><i style="background:#E8742C"></i><i style="background:#D7263D"></i><i style="background:#24160E"></i></div>
+      <div class="meta">Flat fills, thick dark outlines, vivid part backgrounds · springy pops and squash · Fredoka + Nunito<br>Best for food, snacks, drinks, kids, everyday products.</div>
+    </div>
+  </article>
+
+  <!-- ============ 2 · PAPER CUT-OUT ============ -->
+  <article class="card paper">
+    <div class="scene">
+      <svg viewBox="0 0 600 500" aria-hidden="true">
+        <defs>
+          <filter id="cut" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#3B2A1E" flood-opacity=".18"/></filter>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .23  0 0 0 0 .16  0 0 0 0 .1  0 0 0 .5 0"/></filter>
+        </defs>
+        <rect width="600" height="500" fill="#F3E3CC"/>
+        <circle cx="545" cy="95" r="60" fill="#F2C38E" filter="url(#cut)"/>
+        <path d="M-10,300 l40,-14 l36,10 l44,-18 l40,12 l52,-16 l46,14 l40,-10 l50,16 l44,-14 l48,12 l44,-10 l46,14 l40,-8 L610,300 V520 H-10Z" fill="#D9C2A0" filter="url(#cut)"/>
+        <path d="M-10,410 l34,-10 l40,8 l46,-12 l38,10 l50,-8 l44,12 l48,-10 l40,8 l46,-12 l44,10 l40,-8 l46,12 l40,-6 L610,410 V520 H-10Z" fill="#B98F66" filter="url(#cut)"/>
+        <!-- bag -->
+        <g transform="translate(400 330)" filter="url(#cut)">
+          <path d="M-84,-100 l8,-4 l10,5 l12,-5 l10,4 l12,-5 l10,5 l12,-4 l10,5 l12,-5 l10,4 l12,-5 l10,5 l8,-4 L84,-78 H-84Z" fill="#C2A27A"/>
+          <path d="M-84,-80 H84 L88,84 Q88,92 78,92 H-78 Q-88,92 -88,84Z" fill="#D8BC93"/>
+          <rect x="-50" y="-50" width="100" height="86" rx="4" fill="#FBF4E8"/>
+          <circle cy="-24" r="16" fill="#C9744A"/><ellipse cy="-24" rx="6" ry="9" fill="#5A3B26"/>
+          <text y="16" text-anchor="middle" font-family="Fraunces" font-weight="700" font-size="14" fill="#3B2A1E">Bean &amp; Co.</text>
+        </g>
+        <!-- hero -->
+        <g class="hero">
+          <g transform="translate(250 340)" filter="url(#cut)">
+            <ellipse cx="-18" cy="76" rx="14" ry="7" fill="#5A3B26"/><ellipse cx="18" cy="76" rx="14" ry="7" fill="#5A3B26"/>
+            <path d="M-2,-74 C30,-76 58,-44 56,-2 C58,44 30,74 2,72 C-30,76 -58,42 -56,2 C-58,-40 -32,-72 -2,-74Z" fill="#9A6A45"/>
+            <path d="M0,-70 C-10,-52 8,-42 0,-28" stroke="#6E4A30" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <circle cx="-18" cy="-6" r="12" fill="#FBF4E8"/><circle cx="18" cy="-6" r="12" fill="#FBF4E8"/>
+            <circle cx="-16" cy="-4" r="6" fill="#3B2A1E"/><circle cx="20" cy="-4" r="6" fill="#3B2A1E"/>
+            <circle cx="-34" cy="16" r="7" fill="#D98B62"/><circle cx="34" cy="16" r="7" fill="#D98B62"/>
+            <path d="M-12,16 Q0,30 12,16Z" fill="#B5562A"/>
+          </g>
+        </g>
+        <rect width="600" height="500" filter="url(#grain)" opacity=".35" style="mix-blend-mode:multiply"/>
+      </svg>
+      <div class="hl">Bagged.<br><em>Sealed.</em></div>
+    </div>
+    <div class="info">
+      <h2>Paper cut-out</h2>
+      <p>Handmade and warm, like a stop-motion short. Feels crafted, not digital.</p>
+      <div class="sw"><i style="background:#F3E3CC"></i><i style="background:#D9C2A0"></i><i style="background:#9A6A45"></i><i style="background:#C9744A"></i><i style="background:#3B2A1E"></i></div>
+      <div class="meta">No outlines, layered paper with hard shadows, grain, torn edges · stepped stop-motion moves · Fraunces + Nunito<br>Best for crafts, candles, bakeries, gifts, artisan brands.</div>
+    </div>
+  </article>
+
+  <!-- ============ 3 · NIGHT GLOW ============ -->
+  <article class="card night">
+    <div class="scene">
+      <svg viewBox="0 0 600 500" aria-hidden="true">
+        <defs>
+          <radialGradient id="nbg" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#5A2A14"/><stop offset=".45" stop-color="#24140C"/><stop offset="1" stop-color="#0E0906"/></radialGradient>
+          <radialGradient id="pool"><stop offset="0" stop-color="#FF8A3D" stop-opacity=".55"/><stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/></radialGradient>
+          <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <rect width="600" height="500" fill="url(#nbg)"/>
+        <ellipse class="glow" cx="300" cy="430" rx="300" ry="80" fill="url(#pool)"/>
+        <rect x="-10" y="420" width="620" height="90" fill="#1A100A"/>
+        <path d="M-10,420 H610" stroke="#FF8A3D" stroke-width="2" opacity=".5"/>
+        <!-- bag -->
+        <g transform="translate(400 330)">
+          <path d="M-80,-80 L-72,-118 H72 L80,-80Z" fill="#3A2818"/>
+          <path d="M-80,-80 H80 L88,80 C88,92 80,92 70,92 H-70 C-80,92 -88,92 -88,80Z" fill="#4A331F"/>
+          <path d="M-88,80 L-80,-80 M80,-80 L88,80" stroke="#FF8A3D" stroke-width="3" opacity=".7"/>
+          <rect x="-50" y="-50" width="100" height="86" rx="8" fill="#1A100A" stroke="#FF8A3D" stroke-width="2"/>
+          <circle cy="-24" r="16" fill="#FF8A3D"/><ellipse cy="-24" rx="6" ry="9" fill="#1A100A"/>
+          <text y="16" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="15" fill="#F4E6D6" letter-spacing="1">BEAN &amp; CO.</text>
+        </g>
+        <!-- hero -->
+        <g transform="translate(250 340)">
+          <ellipse class="glow" rx="92" ry="104" fill="#FF8A3D" opacity=".35" filter="url(#blur)"/>
+          <ellipse cx="-18" cy="76" rx="14" ry="7" fill="#0E0906"/><ellipse cx="18" cy="76" rx="14" ry="7" fill="#0E0906"/>
+          <ellipse rx="56" ry="72" fill="#2E1C12"/>
+          <path d="M40,-50 C58,-20 58,30 34,58" stroke="#FFB15A" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M0,-70 C-11,-52 9,-42 0,-27" stroke="#FF8A3D" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="-18" cy="-6" rx="11" ry="13" fill="#FFF3E2"/><ellipse cx="18" cy="-6" rx="11" ry="13" fill="#FFF3E2"/>
+          <circle cx="-16" cy="-4" r="6" fill="#0E0906"/><circle cx="20" cy="-4" r="6" fill="#0E0906"/>
+          <ellipse cx="-34" cy="16" rx="8" ry="5" fill="#FF6A2B"/><ellipse cx="34" cy="16" rx="8" ry="5" fill="#FF6A2B"/>
+          <path d="M-12,16 Q0,30 12,16Z" fill="#FF8A3D"/>
+        </g>
+        <g fill="#FFD27A">
+          <circle class="ember" cx="130" cy="420" r="4"/><circle class="ember" cx="320" cy="430" r="3" style="animation-delay:-1s"/>
+          <circle class="ember" cx="480" cy="420" r="4" style="animation-delay:-2s"/><circle class="ember" cx="210" cy="430" r="3" style="animation-delay:-2.6s"/>
+        </g>
+      </svg>
+      <div class="hl">Bagged.<br><em>Sealed.</em></div>
+    </div>
+    <div class="info">
+      <h2>Night glow</h2>
+      <p>Dramatic and premium. The product lights up the dark.</p>
+      <div class="sw"><i style="background:#0E0906"></i><i style="background:#2E1C12"></i><i style="background:#FF8A3D"></i><i style="background:#FFD27A"></i><i style="background:#F4E6D6"></i></div>
+      <div class="meta">Dark stage, brand colour used as light: glow, rim light, embers · calm, weighty motion · Oswald + Nunito<br>Best for fire and heat, drinks and bars, nightlife, fragrance, electronics.</div>
+    </div>
+  </article>
+</main>
+</body>
+</html>

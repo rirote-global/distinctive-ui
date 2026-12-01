@@ -21,6 +21,8 @@ intake → brief → three art directions → build → real-browser review → 
   differ from every earlier one, so your clients don't all end up with the same house style.
 - **Tells you the truth at handover**: what was tested, what wasn't, which assumptions are open,
   and what your backend must provide.
+- **Also makes scroll stories** for reels: your product travels down a page as people scroll, from
+  start to pack to use to order, ready to screen-record while you scroll. See [Scroll stories](#scroll-stories).
 
 It routes design decisions through two well-known skills, which it **detects first** and only offers to
 install if you don't already have them:
@@ -130,6 +132,36 @@ it directly: `/distinctive-ui:distinctive-ui`.
 It stops after each phase for your answer. Say **"you decide"** and it chooses, labelling the choice
 as an ASSUMPTION. Say **"just build it"** and it runs the remaining build steps without stopping.
 
+## Scroll stories
+
+A second skill, `scroll-story`, builds a single-page site where one illustrated object (your
+product, or a cute version of it) travels down the page in five parts as people scroll:
+
+```
+1 Start → 2 Choice (splits into your 2–3 variants) → 3 Pack (goes in, pack closes) → 4 Use → 5 Order
+```
+
+Part 1 plays by itself, and parts 2–4 follow your scroll and rewind when you scroll up. Start a screen
+recording and scroll slowly to turn it into an Instagram Reel or YouTube Short.
+
+- **Details first, pre-filled.** It reads your repo for brand, colours, logo, prices and contact, then
+  asks only for what's missing. "You decide" works for the story, never for prices or contact details.
+- **Not the same page every time.** The five parts are fixed, but each story picks its own layout,
+  part change (wipe, circle from the object, slide…), world and camera, and the build log stops two
+  of your stories from looking alike.
+- **Careful with claims.** Health, supplement, cosmetic and finance products only use the brand's
+  own wording and keep its disclaimer.
+- **Three styles to pick from:** flat cartoon, paper cut-out or night glow. Open
+  `skills/scroll-story/examples/styles.html` to see the same moment drawn all three ways.
+- **One self-contained HTML file** (inline SVG, no image files), checked in a real browser at laptop
+  and phone size. Add `#p=0.5` to the URL to freeze any moment for a still image.
+- **Recording steps at handover**: phone screen record or laptop full screen, scroll slowly, then trim and add music.
+
+Try: *"Make a scroll story for my coffee brand"* · *"I want a website where our candle travels down
+the page as you scroll, for a reel"* · or `/distinctive-ui:scroll-story`.
+
+A working example lives in `skills/scroll-story/examples/coffee-bean.html` (a made-up brand).
+
 ### Not for
 
 Quick code reviews of existing UI (use `apple-design` or `ui-ux-pro-max` directly), logos, banners,
@@ -146,6 +178,10 @@ plugins/distinctive-ui/
     │   ├── SKILL.md
     │   ├── references/                  intake, directions + hard rules, build log, verification, fallback rules, worked example
     │   └── scripts/                     check-helpers.mjs (detect helpers), shoot.mjs (headless-Chrome review)
+    ├── scroll-story/                    scroll story sites for reels
+    │   ├── SKILL.md
+    │   ├── references/                  intake, master prompt, styles, engine, verification
+    │   └── examples/                    coffee-bean.html (full example), styles.html (the three styles)
     ├── design-orchestrator/SKILL.md     routes between ui-ux-pro-max and apple-design
     └── setup/SKILL.md                   /distinctive-ui:setup
 ```
@@ -162,6 +198,7 @@ Not using the plugin system at all? Copy the skills by hand:
 git clone https://github.com/rirote-global/distinctive-ui.git
 cp -r distinctive-ui/plugins/distinctive-ui/skills/distinctive-ui ~/.claude/skills/
 cp -r distinctive-ui/plugins/distinctive-ui/skills/design-orchestrator ~/.claude/skills/
+cp -r distinctive-ui/plugins/distinctive-ui/skills/scroll-story ~/.claude/skills/
 ```
 
 ## Update and uninstall

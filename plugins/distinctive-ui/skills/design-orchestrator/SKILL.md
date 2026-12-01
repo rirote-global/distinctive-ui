@@ -14,6 +14,7 @@ Several design skills overlap, so this skill decides which one leads.
 - **ui-ux-pro-max** — web/product design system: styles, palettes, font pairings, UX guidelines,
   charts, stack-specific implementation.
 - **apple-design** — Apple Human Interface Guidelines reviewer plus a design-craft lens.
+- **scroll-story** (bundled) — a cartoon "scroll story" site for a product, built to screen-record as a reel.
 - **scroll-craft** (optional, third-party) — scroll-driven marketing pages: page grammars, layered
   heroes, a scroll engine and a scroll-position screenshot harness.
 
@@ -37,6 +38,7 @@ Decide from the codebase (e.g. `package.json`, `app.json`, `*.xcodeproj`, `pubsp
 
 | Target | Primary (decides) | Secondary (supports) |
 |---|---|---|
+| Scroll story: one illustrated object travelling start → choice → pack → use → order, made to screen-record as a reel | `scroll-story` (bundled with this plugin) — intake, 3 styles, single-file build, its own verification | `ui-ux-pro-max` for palette and type options only |
 | Scroll-driven landing page / marketing site / homepage, when `scroll-craft` is available | `scroll-craft` — page structure, scroll motion, layered hero, its own verification | `ui-ux-pro-max` for palette and type options only; `apple-design` for accessibility review |
 | Web / SaaS / dashboards / landing pages (Next.js, React, Vue, etc.) | `ui-ux-pro-max` — design system, layout, components, tokens | `apple-design` — review/audit layer only: accessibility, clarity, hierarchy, craft critique |
 | React Native / Flutter mobile / iOS (SwiftUI, UIKit) | `apple-design` — platform guidelines: navigation, controls, gestures, safe areas, typography | `ui-ux-pro-max` — visual/style exploration: palettes, fonts, mood |

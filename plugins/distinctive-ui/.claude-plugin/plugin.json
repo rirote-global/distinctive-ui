@@ -1,8 +1,8 @@
 {
   "name": "distinctive-ui",
   "displayName": "Distinctive UI",
-  "version": "1.2.1",
-  "description": "Creative-director workflow that designs interfaces which could only belong to your product: intake, brief, three art directions, build, real-browser visual review and an honest handover. Routes to ui-ux-pro-max and apple-design, and hands scroll-driven landing pages to scroll-craft.",
+  "version": "1.3.0",
+  "description": "Creative-director workflow that designs interfaces which could only belong to your product: intake, brief, three art directions, build, real-browser visual review and an honest handover. Routes to ui-ux-pro-max and apple-design, and hands scroll-driven landing pages to scroll-craft. Also builds scroll-story sites: one illustrated product travels down the page as you scroll, ready to screen-record as a reel.",
   "author": {
     "name": "Rishabh Sisodiya",
     "url": "https://github.com/rishabhsisodiya"
@@ -17,6 +17,8 @@
     "prototype",
     "art-direction",
     "design-system",
-    "frontend"
+    "frontend",
+    "scroll-animation",
+    "reels"
   ]
 }

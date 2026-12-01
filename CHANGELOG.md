@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0 — 2026-12-01
+
+- **New skill: `scroll-story`.** Builds a single-page "scroll story": one illustrated object travels
+  down the page through start → choice → pack → use → order as people scroll, made to be
+  screen-recorded while scrolling as a reel. One round of details (pre-filled from
+  the user's files; never invents prices, contact or claims), one round to pick a style (flat cartoon,
+  paper cut-out, night glow), then a self-contained HTML build checked with `shoot.mjs` at laptop and
+  phone size, and a handover with recording steps.
+- **Examples.** `examples/coffee-bean.html` (a full story for a made-up brand) and
+  `examples/styles.html` (one moment in all three styles).
+- **Engine notes.** `references/engine.md`: one timeline table, poses that each start where the last
+  ended (no jumps), riding inside the pack, `#p=` / `?p=` preview freeze, and the phone gotcha that
+  offstage objects must sit far below the viewBox and stay hidden until their part.
+- **Routing.** `distinctive-ui` and `design-orchestrator` send scroll stories to `scroll-story`, checked
+  before the scroll-craft rule. Scroll stories skip the 3-of-5 gate (the format is fixed on purpose).
+- **Composition knobs.** Two test builds came out as the same page recoloured, so `engine.md` §10
+  adds four knobs (layout, part change, world, camera), each with options and build notes. Every
+  story picks its own in Round 2, copying the example's engine but not its look. The build log
+  records the picks, and a light gate requires 2 of the 4 to differ from every earlier scroll story.
+- **2 or 3 variants.** The choice splits into every product in the range (positions and label sizes
+  for three are in `engine.md`). A product is never dropped without asking.
+- **Regulated products.** Health, supplement, Ayurveda, cosmetic, baby and finance products use only
+  the brand's own claim and dosage wording, the brand's name for the product type, and its
+  disclaimer.
+- **Measured brand colours.** `intake.md` has a `shoot.mjs` snippet that reads colours and fonts from
+  the rendered live site when the fetched page text has none.
+
 ## 1.2.1 — 2026-11-07
 
 - **Setup gate.** A missing helper could be detected and then never offered (a homepage request ran

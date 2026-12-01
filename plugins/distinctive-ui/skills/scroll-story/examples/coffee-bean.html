@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Bean &amp; Co. · Scroll story example</title>
+<!--
+  scroll-story example · style: Flat cartoon
+  "Bean & Co." is a made-up brand. Every name, line of copy and the contact are placeholders.
+  Story: cherry on the branch → light / dark roast → bean drops into the bag, bag seals → bag pours the cup → order.
+  Engine: see references/engine.md. Copy the structure, draw your own brand.
+  Preview a frozen moment: add ?p=0.5 or #p=0.5 to the URL (0 = top, 1 = end).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens (Flat cartoon) ---------- */
+:root{
+  --brown:#4B2E1E; --bean:#8A5530; --cream:#FFF6EA; --orange:#E8742C; --red:#D7263D; --leaf:#5E9E4A;
+  --ink:#24160E; --ink2:#6A4E3C;
+  --display:'Fredoka','Arial Rounded MT Bold',system-ui,sans-serif;
+  --body:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden;overflow-x:clip}
+body{background:var(--brown);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* ---------- header ---------- */
+.top{position:fixed;top:12px;left:12px;right:12px;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{background:var(--cream);border-radius:999px;box-shadow:0 4px 18px rgba(36,22,14,.16)}
+.brand{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;text-decoration:none;font:700 17px var(--display);color:var(--ink)}
+.brand svg{width:30px;height:30px}
+.brand b{color:var(--orange)}
+.nav{display:flex;padding:4px}
+.nav button{border:0;background:none;padding:6px 13px;border-radius:999px;font:600 14px var(--body)}
+.nav button:hover{background:#F3E2CC}
+.order{background:var(--orange);color:#fff;text-decoration:none;font:700 14px var(--body);padding:9px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(232,116,44,.35);white-space:nowrap}
+@media(max-width:700px){.nav{display:none}}
+
+/* ---------- stage ---------- */
+.story{height:800vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.bg{position:absolute;inset:0}
+.bg2,.bg3,.bg4,.bg5{clip-path:inset(100% 0 0 0)}
+.bg1{background:radial-gradient(circle at 50% 66%,#FFF6EA 0 16%,#FDEBD3 16% 31%,#FBE0BE 31% 47%,#F8D3A6 47% 64%,#F5C792 64%)}
+.bg2{background:repeating-conic-gradient(from 0deg at 50% 60%,#F7A957 0 7.5deg,#F19A45 7.5deg 15deg)}
+.bg3{background:radial-gradient(circle at 50% 72%,#7A4526 0%,#4B2E1E 38%,#2A1A10 78%)}
+.bg4{background:linear-gradient(#DDF0E8,#C4E4D8)}
+.bg5{background:radial-gradient(ellipse at 50% 105%,#B5562A 0%,#4B2E1E 45%,#24160E 80%)}
+
+.layout{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:74px 16px 18px}
+.copies{display:grid;text-align:center;position:relative;z-index:3}
+.copy{grid-area:1/1;opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px}
+.copy.on{pointer-events:auto}
+.eyebrow{font:700 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.copy h2{font:700 clamp(34px,6vw,68px)/1 var(--display);letter-spacing:-.01em}
+.copy h2 em{font-style:normal;color:var(--red)}
+.copy p{max-width:520px;font-size:clamp(14px,1.6vw,17px);color:var(--ink2)}
+.s2 .eyebrow{color:#7A2A12}.s2 h2 em{color:#fff}.s2 p{color:#4A2A12}
+.light{color:var(--cream)}
+.light .eyebrow{color:#F7B57A}.light h2 em{color:#F7B57A}.light p{color:#E6D3C0}
+.s4 h2 em{color:var(--orange)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips span{font:700 14px var(--body);border:2px solid rgba(255,246,234,.35);border-radius:999px;padding:4px 12px}
+.hint{font:700 13px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.cta{display:inline-flex;margin-top:6px;background:var(--orange);color:#fff;text-decoration:none;font:700 clamp(17px,2vw,21px) var(--display);padding:14px 28px;border-radius:999px;box-shadow:0 0 0 6px rgba(232,116,44,.2),0 10px 30px rgba(232,116,44,.35)}
+.fine{font-size:13px!important}
+
+.art{flex:1;min-height:0;position:relative}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.t-disp{font-family:var(--display);font-weight:700}
+.t-body{font-family:var(--body);font-weight:700}
+
+@media (prefers-reduced-motion:reduce){.hint{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand pill" href="#" aria-label="Bean and Co. home">
+    <svg viewBox="-20 -20 40 40" aria-hidden="true"><circle r="19" fill="#E8742C"/><ellipse rx="8" ry="11" fill="#4B2E1E"/><path d="M0,-10 C-4,-4 4,4 0,10" stroke="#E8742C" stroke-width="2.2" fill="none"/></svg>
+    <span>Bean <b>&amp;</b> Co.</span>
+  </a>
+  <nav class="nav pill" aria-label="Story">
+    <button data-go=".30">Our roasts</button>
+    <button data-go=".64">The bag</button>
+    <button data-go=".89">Your cup</button>
+  </nav>
+  <a class="order" href="mailto:hello@example.com?subject=Coffee%20order">Order coffee</a>
+</header>
+
+<main class="story" id="story">
+  <div class="stage">
+    <div class="bg bg1"></div><div class="bg bg2"></div><div class="bg bg3"></div><div class="bg bg4"></div><div class="bg bg5"></div>
+
+    <div class="layout">
+      <div class="copies">
+        <section class="copy s1" aria-label="Part 1, start">
+          <div class="eyebrow">Fresh from the branch</div>
+          <h2>Picked ripe.<br><em>Roasted right.</em></h2>
+          <p>Small-batch coffee from Bean &amp; Co.</p>
+          <div class="hint">Scroll ↓</div>
+        </section>
+        <section class="copy s2" aria-label="Part 2, choice">
+          <div class="eyebrow">Meet the roasts</div>
+          <h2>One bean.<br><em>Two moods.</em></h2>
+          <p>Light roast for bright mornings. Dark roast for long nights.</p>
+        </section>
+        <section class="copy s3 light" aria-label="Part 3, pack">
+          <div class="eyebrow">Packed fresh</div>
+          <h2>Bagged.<br><em>Sealed.</em></h2>
+          <div class="chips"><span>Whole bean or ground</span><span>Sealed the day it's roasted</span></div>
+        </section>
+        <section class="copy s4" aria-label="Part 4, use">
+          <div class="eyebrow">In your kitchen</div>
+          <h2>From the bag<br>to your <em>cup.</em></h2>
+          <p>Brew it your way. The whole house will know.</p>
+        </section>
+        <section class="copy s5 light" aria-label="Part 5, order">
+          <div class="eyebrow">Out of coffee?</div>
+          <h2>Order your<br><em>coffee.</em></h2>
+          <a class="cta" href="mailto:hello@example.com?subject=Coffee%20order">Order your coffee →</a>
+          <p>or write to hello@example.com</p>
+          <p class="fine">Example brand · all details are placeholders</p>
+        </section>
+      </div>
+
+      <div class="art">
+        <svg viewBox="0 130 1000 870" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="warm"><stop offset="0" stop-color="#FFD9A8" stop-opacity=".85"/><stop offset=".5" stop-color="#E8742C" stop-opacity=".35"/><stop offset="1" stop-color="#E8742C" stop-opacity="0"/></radialGradient>
+            <pattern id="tiles" width="56" height="56" patternUnits="userSpaceOnUse"><rect width="56" height="56" fill="#F4FBF8"/><path d="M56 0H0V56" fill="none" stroke="#CFE6DC" stroke-width="3"/></pattern>
+            <!-- one character, drawn once, used for the hero and its twin -->
+            <g id="beanFace">
+              <g class="eyes"><ellipse cx="-20" cy="-8" rx="12" ry="14" fill="#fff"/><ellipse cx="20" cy="-8" rx="12" ry="14" fill="#fff"/><circle cx="-18" cy="-6" r="6.5" fill="#24160E"/><circle cx="22" cy="-6" r="6.5" fill="#24160E"/><circle cx="-20" cy="-10" r="2.6" fill="#fff"/><circle cx="20" cy="-10" r="2.6" fill="#fff"/></g>
+              <ellipse cx="-38" cy="16" rx="9" ry="5.5" fill="#E8742C" opacity=".9"/><ellipse cx="38" cy="16" rx="9" ry="5.5" fill="#E8742C" opacity=".9"/>
+              <path d="M-13,16 Q0,32 13,16Z" fill="#D7263D" stroke="#24160E" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+          </defs>
+
+          <!-- PART 1 · the branch and the cherry -->
+          <g id="s1">
+            <path d="M-2000,830 Q500,770 3000,830 V1600 H-2000Z" fill="#9BC46A" stroke="#5E8A3A" stroke-width="6"/>
+            <path d="M-80,250 C150,210 330,300 520,286 C650,276 760,236 1080,262" stroke="#6B4423" stroke-width="18" fill="none" stroke-linecap="round"/>
+            <g fill="#5E9E4A" stroke="#2F5A22" stroke-width="4">
+              <ellipse cx="120" cy="214" rx="60" ry="22" transform="rotate(-20 120 214)"/>
+              <ellipse cx="250" cy="300" rx="62" ry="22" transform="rotate(24 250 300)"/>
+              <ellipse cx="400" cy="250" rx="58" ry="21" transform="rotate(-14 400 250)"/>
+              <ellipse cx="690" cy="300" rx="62" ry="22" transform="rotate(18 690 300)"/>
+              <ellipse cx="820" cy="214" rx="58" ry="21" transform="rotate(-18 820 214)"/>
+            </g>
+            <circle cx="330" cy="316" r="20" fill="#7CB35A" stroke="#2F5A22" stroke-width="4"/>
+            <circle cx="760" cy="282" r="20" fill="#C9D84F" stroke="#2F5A22" stroke-width="4"/>
+            <g id="cherry">
+              <path d="M520,286 V360" stroke="#5E8A3A" stroke-width="8" stroke-linecap="round"/>
+              <g id="cherryL"><path d="M520,368 A62,62 0 0 0 520,492 Z" fill="#D7263D" stroke="#6E1020" stroke-width="5" stroke-linejoin="round"/><ellipse cx="490" cy="400" rx="10" ry="16" fill="#fff" opacity=".55"/></g>
+              <g id="cherryR"><path d="M520,368 A62,62 0 0 1 520,492 Z" fill="#D7263D" stroke="#6E1020" stroke-width="5" stroke-linejoin="round"/></g>
+            </g>
+          </g>
+
+          <!-- PART 2 · deco -->
+          <text id="amp" x="500" y="525" text-anchor="middle" class="t-disp" font-size="140" fill="#fff" stroke="#7A2A12" stroke-width="6" paint-order="stroke" opacity="0">&amp;</text>
+
+          <!-- PART 3 · roastery table -->
+          <g id="table" opacity="0">
+            <rect x="250" y="760" width="500" height="30" rx="10" fill="#B9784A" stroke="#24160E" stroke-width="5"/>
+            <path d="M300,790 V930 M700,790 V930" stroke="#8E5632" stroke-width="22" stroke-linecap="round"/>
+          </g>
+          <g id="sticker" opacity="0">
+            <circle r="56" fill="#E8742C" stroke="#24160E" stroke-width="5"/>
+            <circle r="44" fill="none" stroke="#FFF6EA" stroke-width="2.5" stroke-dasharray="5 6"/>
+            <text y="-4" text-anchor="middle" class="t-disp" font-size="24" fill="#FFF6EA">FRESH</text>
+            <text y="22" text-anchor="middle" class="t-body" font-size="14" fill="#FFF6EA">SEALED ✓</text>
+          </g>
+
+          <!-- PART 4 · the kitchen -->
+          <g id="kitchen" opacity="0">
+            <rect x="30" y="170" width="940" height="730" rx="30" fill="url(#tiles)" stroke="#A9CFC0" stroke-width="4"/>
+            <path d="M500,170 V236" stroke="#24160E" stroke-width="4"/>
+            <path d="M440,270 Q500,214 560,270Z" fill="#E8742C" stroke="#24160E" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="500" cy="276" rx="22" ry="8" fill="#FFE9A8"/>
+            <rect x="90" y="330" width="230" height="14" rx="7" fill="#8E5632"/>
+            <g stroke="#24160E" stroke-width="4">
+              <path d="M110,290 h44 v40 h-44Z" fill="#FFF6EA"/><path d="M175,290 h44 v40 h-44Z" fill="#E8742C"/><path d="M240,290 h44 v40 h-44Z" fill="#5E9E4A"/>
+            </g>
+            <g transform="translate(880 700)" stroke="#24160E" stroke-width="5" stroke-linejoin="round">
+              <path d="M-34,0 L-28,60 H28 L34,0Z" fill="#E8742C"/>
+              <path d="M0,0 C-30,-30 -50,-60 -36,-96 C-14,-70 -6,-40 0,0Z M0,0 C24,-36 40,-70 26,-106 C6,-76 -2,-40 0,0Z" fill="#5E9E4A"/>
+            </g>
+            <path d="M30,760 H970 V870 A30,30 0 0 1 940,900 H60 A30,30 0 0 1 30,870Z" fill="#B9784A"/>
+            <rect x="30" y="752" width="940" height="18" fill="#8E5632"/>
+            <path id="stream" d="" stroke="#6B3E1F" stroke-width="16" stroke-linecap="round" fill="none" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <g id="steam" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none" opacity="0">
+              <path d="M360,580 c-16,-24 16,-44 0,-68 c-16,-24 16,-44 0,-68"/>
+              <path d="M400,570 c-16,-24 16,-44 0,-68 c-16,-24 16,-44 0,-68"/>
+              <path d="M440,580 c-16,-24 16,-44 0,-68 c-16,-24 16,-44 0,-68"/>
+            </g>
+            <g transform="translate(400 680)">
+              <path d="M90,-40 c58,0 58,90 0,90" stroke="#24160E" stroke-width="26" fill="none"/>
+              <path d="M90,-40 c58,0 58,90 0,90" stroke="#FFF6EA" stroke-width="14" fill="none"/>
+              <rect x="-92" y="-80" width="184" height="160" rx="26" fill="#FFF6EA" stroke="#24160E" stroke-width="5"/>
+              <rect x="-90" y="-20" width="180" height="26" fill="#E8742C"/>
+              <ellipse cx="0" cy="-80" rx="90" ry="20" fill="#3A2114" stroke="#24160E" stroke-width="5"/>
+              <ellipse id="coffee" cx="0" cy="-80" rx="78" ry="14" fill="#8A5530" opacity="0"/>
+              <ellipse id="crema" cx="0" cy="-80" rx="50" ry="8" fill="#C98E58" opacity="0"/>
+            </g>
+          </g>
+
+          <!-- the bag · back half (inside of the open mouth) -->
+          <g id="bagBack"><ellipse id="bagInside" cx="0" cy="-110" rx="113" ry="24" fill="#5A3A22"/></g>
+
+          <!-- the twin (Dark roast), only during Part 2 -->
+          <g id="twin" opacity="0">
+            <ellipse cx="-22" cy="82" rx="15" ry="8" fill="#24160E"/><ellipse cx="22" cy="82" rx="15" ry="8" fill="#24160E"/>
+            <path d="M-58,10 q-22,6 -28,28" stroke="#24160E" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-86" cy="38" r="9" fill="#24160E"/>
+            <g class="armR"><path d="M58,8 q24,-8 30,-30" stroke="#24160E" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="88" cy="-22" r="9" fill="#24160E"/></g>
+            <ellipse rx="62" ry="80" fill="#4A2A18" stroke="#24160E" stroke-width="5"/>
+            <path d="M0,-78 C-12,-58 10,-46 0,-30" stroke="#24160E" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-30" cy="-46" rx="12" ry="18" fill="#fff" opacity=".18" transform="rotate(-20 -30 -46)"/>
+            <use href="#beanFace"/>
+          </g>
+
+          <!-- THE HERO: the bean -->
+          <g id="hero">
+            <circle id="heroGlow" r="130" fill="url(#warm)" opacity="0"/>
+            <ellipse cx="-22" cy="82" rx="15" ry="8" fill="#24160E"/><ellipse cx="22" cy="82" rx="15" ry="8" fill="#24160E"/>
+            <path d="M-58,10 q-22,6 -28,28" stroke="#24160E" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-86" cy="38" r="9" fill="#24160E"/>
+            <g class="armR"><path d="M58,8 q24,-8 30,-30" stroke="#24160E" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="88" cy="-22" r="9" fill="#24160E"/></g>
+            <ellipse id="heroBody" rx="62" ry="80" fill="#8A5530" stroke="#24160E" stroke-width="5"/>
+            <path d="M0,-78 C-12,-58 10,-46 0,-30" stroke="#24160E" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <ellipse cx="-30" cy="-46" rx="12" ry="18" fill="#fff" opacity=".25" transform="rotate(-20 -30 -46)"/>
+            <use href="#beanFace"/>
+          </g>
+
+          <!-- the bag · front half -->
+          <g id="bagFront">
+            <path d="M-115,-110 A115,24 0 0 0 115,-110 L125,118 C126,140 112,150 94,150 H-94 C-112,150 -126,140 -125,118Z" fill="#D9B07A" stroke="#6B4423" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M-100,-96 L-108,140 M100,-96 L108,140" stroke="#B88A55" stroke-width="3" opacity=".7"/>
+            <rect x="-72" y="-62" width="144" height="128" rx="14" fill="#FFF6EA" stroke="#6B4423" stroke-width="3"/>
+            <circle cx="0" cy="-30" r="24" fill="#E8742C"/><ellipse cx="0" cy="-30" rx="9" ry="13" fill="#4B2E1E"/><path d="M0,-42 C-4,-34 4,-26 0,-18" stroke="#E8742C" stroke-width="2.4" fill="none"/>
+            <text y="18" text-anchor="middle" class="t-disp" font-size="22" fill="#24160E">BEAN &amp; CO.</text>
+            <text y="40" text-anchor="middle" class="t-body" font-size="12" fill="#6A4E3C" letter-spacing="1.5">HOUSE BLEND</text>
+            <circle cx="0" cy="104" r="12" fill="#B88A55" stroke="#6B4423" stroke-width="3"/>
+            <g id="bagEyes" opacity="0"><ellipse cx="-16" cy="-84" rx="8" ry="9" fill="#fff" stroke="#6B4423" stroke-width="2"/><ellipse cx="16" cy="-84" rx="8" ry="9" fill="#fff" stroke="#6B4423" stroke-width="2"/><circle cx="-15" cy="-83" r="4.5" fill="#24160E"/><circle cx="17" cy="-83" r="4.5" fill="#24160E"/></g>
+            <path id="bagLip" d="M-115,-110 A115,24 0 0 0 115,-110" stroke="#EBCB9C" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <g id="bagSeal" opacity="0">
+              <path d="M-117,-112 L-112,-160 H112 L117,-112 C60,-98 -60,-98 -117,-112Z" fill="#C99A5E" stroke="#6B4423" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="-128" y="-146" width="256" height="14" rx="7" fill="#E8742C" stroke="#24160E" stroke-width="3"/>
+              <path d="M-112,-160 Q0,-172 112,-160" stroke="#6B4423" stroke-width="5" fill="none"/>
+            </g>
+          </g>
+
+          <!-- PART 2 · labels -->
+          <g id="lblA" opacity="0">
+            <rect x="-96" y="-36" width="192" height="72" rx="16" fill="#FFF6EA" stroke="#24160E" stroke-width="4"/>
+            <text y="-4" text-anchor="middle" class="t-disp" font-size="26" fill="#24160E">Light roast</text>
+            <text y="22" text-anchor="middle" class="t-body" font-size="16" fill="#B5562A">bright &amp; fruity</text>
+          </g>
+          <g id="lblB" opacity="0">
+            <rect x="-96" y="-36" width="192" height="72" rx="16" fill="#FFF6EA" stroke="#24160E" stroke-width="4"/>
+            <text y="-4" text-anchor="middle" class="t-disp" font-size="26" fill="#24160E">Dark roast</text>
+            <text y="22" text-anchor="middle" class="t-body" font-size="16" fill="#B5562A">bold &amp; chocolatey</text>
+          </g>
+
+          <!-- PART 4 · bubble -->
+          <g id="bubble" opacity="0">
+            <path d="M0,0 H200 A32,32 0 0 1 200,64 H44 L18,88 L24,64 H0 A32,32 0 0 1 0,0Z" fill="#FFF6EA" stroke="#24160E" stroke-width="4" stroke-linejoin="round"/>
+            <text x="100" y="43" text-anchor="middle" class="t-disp" font-size="28" fill="#24160E">Ahh, fresh!</text>
+          </g>
+
+          <g id="burst" fill="#FFD27A" stroke="#24160E" stroke-width="2"></g>
+          <g id="floaters"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<script>
+(() => {
+  /* ================= 1. TIMELINE: every beat as [start, end] in page progress (0 = top, 1 = end) ================= */
+  const T = {
+    wipes:   [[.10, .17], [.40, .46], [.70, .76], [.92, .96]],   // part 2, 3, 4, 5 backgrounds
+    copies:  [null, [.17, .36], [.47, .70], [.78, .91], [.94, 1]], // headline windows (part 1 is the intro)
+    p1out:   [.10, .15],
+    centre:  [.10, .17], split: [.18, .26], labels: [.24, .29], labelsOut: [.35, .38], merge: [.36, .42], rise: [.36, .44],
+    bagIn:   [.42, .48], hop: [.48, .55], seal: [.555, .59], land: [.59, .62], sticker: [.62, .66], stickerOut: [.70, .73],
+    kitchen: [.70, .75], toPour: [.70, .77], tilt: [.77, .80], pour: [.80, .86], fill: [.81, .87], steam: [.85, .89],
+    jumpOut: [.86, .90], bagHome: [.86, .90], reseal: [.88, .90], bubble: [.89, .92], bubbleOut: [.92, .94],
+    finale:  [.92, .96],
+  };
+  const INTRO_MS = 2800;
+
+  /* ================= 2. helpers ================= */
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const backOut = (t) => { const c = 1.9; return t <= 0 ? 0 : 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+  const seg = (p, w) => clamp((p - w[0]) / (w[1] - w[0]));            // 0→1 across a window
+  const es = (p, w) => ease(seg(p, w));
+  const vis = (p, w, f = .03) => Math.min(clamp((p - w[0] + f) / f), 1 - clamp((p - w[1]) / f)); // fade in, hold, fade out
+  const P = (x, y, s = 1, r = 0, sq = 0) => ({ x, y, s, r, sq });       // a pose
+  const mix = (A, B, t) => P(lerp(A.x, B.x, t), lerp(A.y, B.y, t), lerp(A.s, B.s, t), lerp(A.r, B.r, t), lerp(A.sq, B.sq, t));
+  const place = (node, o) => node.setAttribute('transform',
+    `translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${o.r.toFixed(1)}) scale(${(o.s * (1 + o.sq)).toFixed(3)} ${(o.s * (1 - o.sq)).toFixed(3)})`);
+  const local = (S, lx, ly) => { const a = S.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);   // a point on a posed object, in world space
+    return { x: S.x + S.s * (lx * c - ly * s), y: S.y + S.s * (lx * s + ly * c) }; };
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mixHex = (a, b, t) => '#' + hex(a).map((v, i) => Math.round(lerp(v, hex(b)[i], t)).toString(16).padStart(2, '0')).join('');
+  const op = (node, v) => node.setAttribute('opacity', clamp(v).toFixed(3));
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const story = el('story'), hero = el('hero'), twin = el('twin'), bagB = el('bagBack'), bagF = el('bagFront');
+  const bgs = [2, 3, 4, 5].map((n) => $('.bg' + n)), copies = [1, 2, 3, 4, 5].map((n) => $('.copy.s' + n));
+
+  // generated decoration: burst dots and Part 5 floating beans
+  const dots = Array.from({ length: 8 }, () => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('r', 8); el('burst').append(c); return c; });
+  const floaters = Array.from({ length: 12 }, (_, i) => { const e = document.createElementNS(NS, 'ellipse');
+    e.setAttribute('rx', 7 + (i % 3) * 2); e.setAttribute('ry', 10 + (i % 3) * 3); e.setAttribute('fill', i % 2 ? '#8A5530' : '#F7B57A'); el('floaters').append(e); return e; });
+
+  /* ================= 3. preview freeze: ?p=0.5 or #p=0.5 ================= */
+  const frozen = () => { const h = location.hash.match(/p=([\d.]+)/); if (h) return +h[1];
+    const q = new URLSearchParams(location.search).get('p'); return q === null ? null : +q; };
+  let freeze = frozen(), introStart = freeze === null ? performance.now() : -1e9;
+  addEventListener('hashchange', () => { freeze = frozen(); if (freeze !== null) introStart = -1e9; });
+  const progress = () => { if (freeze !== null) return clamp(freeze);
+    const max = story.offsetHeight - innerHeight; return max > 0 ? clamp(scrollY / max) : 0; };
+
+  /* ================= 4. poses ================= */
+  // Part 1 plays by itself: the cherry wobbles, splits, the bean jumps out and lands.
+  const introPose = (t) => {
+    if (t < .36) return P(520, 430, .001);
+    const k = ease(clamp((t - .36) / .42)), land = clamp((t - .78) / .17);
+    return P(lerp(520, 640, k), lerp(430, 712, k) - 230 * Math.sin(Math.PI * k), lerp(.35, 1, k), lerp(-360, 0, k),
+      .2 * Math.sin(Math.PI * land) * (1 - land * .3));
+  };
+
+  // The pack: rises in Part 3, seals, sits on the table; in Part 4 tilts to pour, then goes home.
+  const bagPose = (p) => {
+    let B = P(500, 2600, .95);                               // OFFSTAGE: far below, phones show extra room under the viewBox
+    B = mix(B, P(500, 600, .95), es(p, T.bagIn));
+    B.sq += .12 * Math.sin(Math.PI * seg(p, [.545, .575])) + .1 * Math.sin(Math.PI * seg(p, T.seal));
+    B = mix(B, P(500, 618, .95), es(p, T.land));
+    B.sq += .1 * Math.sin(Math.PI * seg(p, [.61, .64]));
+    B = mix(B, P(580, 380, .75), es(p, T.toPour));
+    B = mix(B, P(580, 380, .75, -110), es(p, T.tilt));
+    B = mix(B, P(850, 655, .7), es(p, T.bagHome));
+    B = mix(B, P(700, 640, .9), es(p, T.finale));
+    return B;
+  };
+
+  // The hero: one continuous path through all five parts. Each step starts from wherever the last one left it.
+  const heroPose = (p, it, B) => {
+    let H = introPose(it);
+    H = mix(H, P(500, 470, 1.4), es(p, T.centre));
+    H = mix(H, P(300, 480, 1.25), es(p, T.split));
+    H = mix(H, P(500, 250, 1), es(p, T.rise));
+    const inside = local(B, 0, 34), inPose = P(inside.x, inside.y, .74 * B.s, B.r);
+    if (p > T.hop[0]) {                                        // hop up, fall into the bag
+      const t = seg(p, T.hop), y = t < .3 ? lerp(250, 175, ease(t / .3)) : lerp(175, inside.y, Math.pow((t - .3) / .7, 2));
+      H = P(lerp(500, inside.x, t), y, lerp(1, inPose.s, t), 25 * Math.sin(Math.PI * t));
+    }
+    if (p > T.hop[1]) H = inPose;                              // rides inside the bag
+    if (p > T.jumpOut[0]) {                                    // jumps out beside the cup
+      const k = es(p, T.jumpOut);
+      H = mix(inPose, P(640, 688, .9), k); H.y -= 170 * Math.sin(Math.PI * k); H.r = lerp(B.r, 0, k) + 360 * k;
+      H.sq = .18 * Math.sin(Math.PI * seg(p, [.885, .905]));
+    }
+    return mix(H, P(400, 560, 1.5), es(p, T.finale));          // Part 5 pose
+  };
+
+  const burstAt = (cx, cy, t, R) => dots.forEach((d, i) => { const a = i / dots.length * Math.PI * 2, r = R * (1 - (1 - t) ** 2);
+    d.setAttribute('cx', cx + r * Math.cos(a)); d.setAttribute('cy', cy + r * Math.sin(a)); op(d, t > 0 && t < 1 ? 1 - t : 0); });
+
+  /* ================= 5. render every frame ================= */
+  function frame(now) {
+    const tm = now / 1000, it = reduce ? 1 : clamp((now - introStart) / INTRO_MS), p = progress();
+
+    T.wipes.forEach((w, i) => { bgs[i].style.clipPath = `inset(${(100 * (1 - es(p, w))).toFixed(2)}% 0 0 0)`; });
+    const co = [clamp((it - .55) / .35) * (1 - seg(p, [.08, .12])), ...T.copies.slice(1).map((w, i) => i === 3 ? seg(p, w) : vis(p, w))];
+    copies.forEach((c, i) => { c.style.opacity = co[i].toFixed(3); c.style.transform = `translateY(${((1 - co[i]) * 18).toFixed(1)}px)`; c.classList.toggle('on', co[i] > .5); });
+
+    // Part 1
+    const out1 = es(p, T.p1out);
+    op(el('s1'), 1 - out1); el('s1').setAttribute('transform', `translate(0 ${(out1 * 80).toFixed(1)})`);
+    const wob = it < .34 && !reduce ? 6 * Math.sin(tm * 22) * clamp(it / .1) : 0, open = ease(clamp((it - .32) / .14));
+    el('cherry').setAttribute('transform', `rotate(${wob.toFixed(1)} 520 290)`);
+    el('cherryL').setAttribute('transform', `translate(${(-26 * open).toFixed(1)} 0) rotate(${(-70 * open).toFixed(1)} 520 368)`);
+    el('cherryR').setAttribute('transform', `translate(${(26 * open).toFixed(1)} 0) rotate(${(70 * open).toFixed(1)} 520 368)`);
+
+    // Part 2
+    const B = bagPose(p), H = heroPose(p, it, B);
+    const lab = backOut(seg(p, T.labels)) * (1 - seg(p, T.labelsOut));
+    op(el('amp'), es(p, T.labels) * (1 - seg(p, T.labelsOut)));
+    place(el('lblA'), P(300, 690, Math.max(lab, .001), -3)); op(el('lblA'), lab);
+    place(el('lblB'), P(700, 690, Math.max(lab, .001), 3)); op(el('lblB'), lab);
+    let W = mix(P(500, 470, .6), P(700, 470, 1.25), es(p, T.split));
+    W = mix(W, P(H.x, H.y, .4), es(p, T.merge)); W.r = Math.sin(tm * 2.2) * 3 * (1 - es(p, T.merge));
+    place(twin, W); op(twin, seg(p, [.18, .19]) * (1 - seg(p, [.405, .42])));
+    el('heroBody').setAttribute('fill', mixHex('#8A5530', '#B9824E', es(p, T.split) * (1 - es(p, T.merge))));
+
+    if (it < 1 && p < .1) burstAt(520, 430, clamp((it - .32) / .18), 120);
+    else if (p > .17 && p < .23) burstAt(500, 470, seg(p, [.175, .22]), 140);
+    else if (p > .39 && p < .45) burstAt(H.x, H.y, seg(p, [.40, .44]), 110);
+    else burstAt(0, 0, 0, 0);
+
+    // Part 3
+    place(bagB, B); place(bagF, B);
+    const bagOn = p > T.bagIn[0] ? 1 : 0; op(bagB, bagOn); op(bagF, bagOn);   // never visible before its part
+    const isOpen = clamp(1 - es(p, T.seal) + es(p, [.76, .78]) - es(p, T.reseal));
+    op(el('bagInside'), isOpen); op(el('bagLip'), isOpen); op(el('bagSeal'), 1 - isOpen);
+    op(el('bagEyes'), es(p, [.58, .61]) * (1 - seg(p, [.83, .85])));
+    op(el('table'), es(p, [.56, .6]) * (1 - es(p, [.70, .73])));
+    el('table').setAttribute('transform', `translate(0 ${(lerp(300, 0, es(p, [.56, .6])) + lerp(0, 300, es(p, [.70, .74]))).toFixed(1)})`);
+    const st = backOut(seg(p, T.sticker)) * (1 - es(p, T.stickerOut));
+    place(el('sticker'), P(700, 520, Math.max(st, .001), -10)); op(el('sticker'), st);
+
+    // Part 4
+    op(el('kitchen'), es(p, T.kitchen) * (1 - es(p, [.92, .95])));
+    const m = local(B, 0, -112), pour = seg(p, T.pour);
+    el('stream').setAttribute('d', `M${m.x.toFixed(1)},${m.y.toFixed(1)} Q${(m.x - 60).toFixed(1)},${(m.y + 20).toFixed(1)} 400,600`);
+    el('stream').setAttribute('stroke-dashoffset', (pour < .8 ? 1 - pour / .8 * 1 : 0).toFixed(3));   // grows in
+    op(el('stream'), pour > 0 && pour < 1 ? 1 : 0);
+    const fill = es(p, T.fill); op(el('coffee'), fill); op(el('crema'), fill * .9);
+    el('coffee').setAttribute('ry', (6 + 8 * fill).toFixed(1));
+    op(el('steam'), es(p, T.steam) * (reduce ? 1 : .7 + .3 * Math.sin(tm * 2)));
+    el('steam').setAttribute('transform', `translate(0 ${reduce ? 0 : (-8 * ((tm * .8) % 1)).toFixed(1)})`);
+    const bb = backOut(seg(p, T.bubble)) * (1 - es(p, T.bubbleOut));
+    place(el('bubble'), P(500, 330, Math.max(bb, .001))); op(el('bubble'), bb);
+
+    // the hero
+    place(hero, H); hero.style.opacity = it < .36 && p < .1 ? 0 : 1;
+    op(el('heroGlow'), es(p, T.finale) * .8);
+    const blink = !reduce && (tm % 3.6) < .13 ? .1 : 1;
+    $$('.eyes').forEach((e) => e.setAttribute('transform', `translate(0 -8) scale(1 ${blink}) translate(0 8)`));
+    const wave = Math.min(1, clamp((it - .8) / .1) * (1 - seg(p, [.1, .13])) + seg(p, [.2, .26]) * (1 - seg(p, [.34, .36])) + seg(p, [.89, .91]));
+    const wa = -wave * (30 + (reduce ? 0 : 25 * Math.sin(tm * 9)));
+    hero.querySelector('.armR').setAttribute('transform', `rotate(${wa.toFixed(1)} 58 8)`);
+    twin.querySelector('.armR').setAttribute('transform', `rotate(${(wa * .8).toFixed(1)} 58 8)`);
+
+    // Part 5
+    const e5 = es(p, [.93, .97]);
+    floaters.forEach((f, i) => { const ph = reduce ? i / floaters.length : (tm / (4 + (i % 4)) + i / floaters.length) % 1;
+      f.setAttribute('cx', 60 + (i * 149) % 880 + 24 * Math.sin(ph * 6 + i)); f.setAttribute('cy', 980 - ph * 760);
+      f.setAttribute('transform', `rotate(${(ph * 180 + i * 30).toFixed(0)} ${f.getAttribute('cx')} ${f.getAttribute('cy')})`);
+      op(f, e5 * (1 - ph) * .8); });
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ================= 6. nav ================= */
+  const maxScroll = () => story.offsetHeight - innerHeight;
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => scrollTo({ top: parseFloat(b.dataset.go) * maxScroll(), behavior: 'smooth' })));
+})();
+</script>
+</body>
+</html>
